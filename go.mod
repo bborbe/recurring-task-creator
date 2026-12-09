@@ -1,6 +1,6 @@
 module github.com/bborbe/recurring-task-creator
 
-go 1.27.4
+go 1.27.5
 
 tool (
 	k8s.io/code-generator
@@ -8,30 +8,30 @@ tool (
 )
 
 require (
-	cel.dev/cel-go v0.33.2
-	github.com/bborbe/agent v0.150.0
+	cel.dev/cel-go v0.33.4
+	github.com/bborbe/agent v0.151.0
 	github.com/bborbe/cqrs v0.6.19
-	github.com/bborbe/errors v1.7.1
-	github.com/bborbe/http v1.28.3
+	github.com/bborbe/errors v1.7.2
+	github.com/bborbe/http v1.29.0
 	github.com/bborbe/kafka v1.30.5
 	github.com/bborbe/log v1.7.10
 	github.com/bborbe/metrics v0.6.16
-	github.com/bborbe/run v1.13.0
-	github.com/bborbe/sentry v1.11.1
-	github.com/bborbe/service v1.12.2
-	github.com/bborbe/time v1.27.30
+	github.com/bborbe/run v1.13.1
+	github.com/bborbe/sentry v1.11.2
+	github.com/bborbe/service v1.12.3
+	github.com/bborbe/time v1.27.31
 	github.com/bborbe/validation v1.5.13
 	github.com/golang/glog v1.2.5
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/mux v1.8.1
-	github.com/onsi/ginkgo/v2 v2.35.0
-	github.com/onsi/gomega v1.44.0
+	github.com/onsi/ginkgo/v2 v2.36.0
+	github.com/onsi/gomega v1.45.0
 	github.com/prometheus/client_golang v1.25.0
 	github.com/prometheus/client_model v0.6.3
 	gopkg.in/yaml.v3 v3.0.1
-	k8s.io/apiextensions-apiserver v0.38.0-beta.0
-	k8s.io/apimachinery v0.38.0-beta.0
-	k8s.io/client-go v0.38.0-beta.0
+	k8s.io/apiextensions-apiserver v0.39.0-alpha.0
+	k8s.io/apimachinery v0.39.0-alpha.0
+	k8s.io/client-go v0.39.0-alpha.0
 	sigs.k8s.io/structured-merge-diff/v7 v7.0.1
 	sigs.k8s.io/yaml v1.6.0
 )
@@ -42,14 +42,14 @@ require (
 	github.com/Masterminds/semver/v3 v3.5.0 // indirect
 	github.com/a2aproject/a2a-go/v2 v2.7.0 // indirect
 	github.com/antlr4-go/antlr/v4 v4.13.1 // indirect
-	github.com/bborbe/argument/v2 v2.13.14 // indirect
+	github.com/bborbe/argument/v2 v2.13.15 // indirect
 	github.com/bborbe/collection v1.21.10 // indirect
-	github.com/bborbe/k8s v1.17.0 // indirect
+	github.com/bborbe/k8s v1.17.1 // indirect
 	github.com/bborbe/kv v1.21.32 // indirect
 	github.com/bborbe/math v1.4.22 // indirect
 	github.com/bborbe/parse v1.12.10 // indirect
-	github.com/bborbe/strimzi v1.9.1 // indirect
-	github.com/bborbe/vault-cli v0.203.1 // indirect
+	github.com/bborbe/strimzi v1.9.2 // indirect
+	github.com/bborbe/vault-cli v0.208.0 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/blang/semver/v4 v4.0.0 // indirect
 	github.com/cenkalti/backoff/v5 v5.0.3 // indirect
@@ -62,7 +62,7 @@ require (
 	github.com/getsentry/sentry-go v0.50.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
-	github.com/go-openapi/jsonpointer v1.0.3 // indirect
+	github.com/go-openapi/jsonpointer v1.0.4 // indirect
 	github.com/go-openapi/jsonreference v1.0.3 // indirect
 	github.com/go-openapi/swag/conv v0.29.3 // indirect
 	github.com/go-openapi/swag/jsonutils v0.29.3 // indirect
@@ -70,9 +70,9 @@ require (
 	github.com/go-openapi/swag/typeutils v0.29.3 // indirect
 	github.com/go-task/slim-sprig/v3 v3.0.0 // indirect
 	github.com/gobuffalo/flect v1.0.3 // indirect
-	github.com/google/gnostic-models v0.7.1 // indirect
+	github.com/google/gnostic-models v0.7.2 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
-	github.com/google/pprof v0.0.0-20261118010117-084b33a85f63 // indirect
+	github.com/google/pprof v0.0.0-20261207092506-5fc685c84086 // indirect
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
 	github.com/hashicorp/go-uuid v1.0.4 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
@@ -87,7 +87,7 @@ require (
 	github.com/maxbrunsfeld/counterfeiter/v6 v6.14.0 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/pandatix/go-abnf v0.5.5 // indirect
-	github.com/pierrec/lz4/v4 v4.1.34 // indirect
+	github.com/pierrec/lz4/v4 v4.1.35 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
 	github.com/prometheus/common v0.74.0 // indirect
@@ -109,7 +109,7 @@ require (
 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
 	go.yaml.in/yaml/v2 v2.4.5 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba // indirect
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
@@ -127,16 +127,16 @@ require (
 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
-	k8s.io/api v0.38.0-beta.0 // indirect
-	k8s.io/apiextensions-api v0.38.0-beta.0 // indirect
-	k8s.io/apiserver v0.38.0-beta.0 // indirect
-	k8s.io/code-generator v0.38.0-beta.0 // indirect
-	k8s.io/component-base v0.38.0-beta.0 // indirect
+	k8s.io/api v0.39.0-alpha.0 // indirect
+	k8s.io/apiextensions-api v0.39.0-alpha.0 // indirect
+	k8s.io/apiserver v0.39.0-alpha.0 // indirect
+	k8s.io/code-generator v0.39.0-alpha.0 // indirect
+	k8s.io/component-base v0.39.0-alpha.0 // indirect
 	k8s.io/gengo/v2 v2.0.0-20260408192533-25e2208e0dc3 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
 	k8s.io/kube-openapi v0.0.0-20261124193638-7c5f465a2be7 // indirect
-	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab // indirect
-	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.37.0 // indirect
+	k8s.io/utils v0.0.0-20261203222508-229abab9d2c4 // indirect
+	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.37.1 // indirect
 	sigs.k8s.io/controller-tools v0.21.0 // indirect
 	sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
