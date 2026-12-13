@@ -10,7 +10,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
-- fix: a Schedule template's own `defer_date` is no longer overwritten — `pkg/publisher` stamps the computed period-start date only when the template supplies none, so a template may pin a datetime (e.g. `2026-03-19T16:00:00+01:00`) and a consuming tick receives it verbatim. Previously `defer_date` was force-set after operator keys and was not operator-overridable.
+- fix: a Schedule template's own `defer_date` is no longer overwritten — `pkg/publisher` stamps the computed period-start date only when the template supplies none, so a template may pin a datetime (e.g. `2026-03-19T16:00:00+01:00`) and a consuming tick receives it verbatim. Previously `defer_date` was force-set after operator keys, so a template's value was discarded.
 
 ## v0.15.5
 
