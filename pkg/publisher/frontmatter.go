@@ -44,9 +44,12 @@ type FrontmatterFormatter interface {
 	// PeriodOffset is NOT applied (the offset=-1 review schedules fire
 	// throughout the period they review, so the firing period's start is
 	// the correct surface date). `defer_date` is stamped AFTER operator
-	// keys are merged (an operator-supplied `defer_date` cannot override
-	// the computed value) and BEFORE `auto_abort_prior`/`created_by` are
-	// force-set. The value is an ISO "YYYY-MM-DD" string.
+	// keys are merged, and only when the operator supplied none — an
+	// absent key or an empty string. A non-empty operator-supplied
+	// `defer_date` is preserved verbatim, so a Schedule template may pin a
+	// datetime (e.g. `2026-03-19T16:00:00+01:00`) that a consuming tick
+	// parses as-is. It is set BEFORE `auto_abort_prior`/`created_by` are
+	// force-set. The computed value is an ISO "YYYY-MM-DD" string.
 	//
 	// `phase` is seeded to "planning" alongside `status` and `page_type`, so
 	// operator keys may override it (the same treatment `status` gets). The
@@ -123,7 +126,9 @@ func (f *frontmatterFormatter) Format(
 		}
 		out[k] = v
 	}
-	out["defer_date"] = deferDateFor(recurrence, date)
+	if supplied, ok := out["defer_date"]; !ok || supplied == "" {
+		out["defer_date"] = deferDateFor(recurrence, date)
+	}
 	out["auto_abort_prior"] = autoAbortPrior
 	out["created_by"] = "recurring-task-creator"
 	return out, nil
