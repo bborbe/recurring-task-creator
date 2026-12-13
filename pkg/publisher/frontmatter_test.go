@@ -194,6 +194,15 @@ var _ = Describe("FrontmatterFormatter", func() {
 			Expect(fm).To(HaveKeyWithValue("defer_date", "2026-03-19T16:00:00+01:00"))
 		})
 
+		It("stamps the computed date when the template supplies an empty defer_date", func() {
+			fm, err := f.Format(
+				lib.TaskFrontmatter{"defer_date": ""},
+				"slug", date, false, schedule.RecurrenceMonthly,
+			)
+			Expect(err).NotTo(HaveOccurred())
+			Expect(fm).To(HaveKeyWithValue("defer_date", "2026-06-01"))
+		})
+
 		It("defer_date round-trips through YAML as a date string, not a bool", func() {
 			fm, err := f.Format(
 				lib.TaskFrontmatter{},
