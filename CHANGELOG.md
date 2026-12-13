@@ -8,6 +8,10 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- fix: a Schedule template's own `defer_date` is no longer overwritten — `pkg/publisher` stamps the computed period-start date only when the template supplies none, so a template may pin a datetime (e.g. `2026-03-19T16:00:00+01:00`) and a consuming tick receives it verbatim. Previously `defer_date` was force-set after operator keys and was not operator-overridable.
+
 ## v0.15.5
 
 - chore: update github.com/bborbe/cqrs to v0.6.20, github.com/bborbe/errors to v1.7.3, github.com/bborbe/http to v1.29.1, github.com/bborbe/kafka to v1.30.6, github.com/bborbe/log to v1.7.12, github.com/bborbe/metrics to v0.6.18, github.com/bborbe/run to v1.13.2, github.com/bborbe/sentry to v1.11.3, github.com/bborbe/service to v1.12.4, github.com/bborbe/time to v1.27.32, github.com/bborbe/validation to v1.5.14

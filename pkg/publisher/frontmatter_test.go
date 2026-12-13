@@ -173,13 +173,25 @@ var _ = Describe("FrontmatterFormatter", func() {
 			Entry("yearly → 1st of firing year", schedule.RecurrenceYearly, "2026-01-01"),
 		)
 
-		It("ignores an operator-supplied defer_date; computed value wins", func() {
+		It(
+			"preserves an operator-supplied defer_date; the computed value does not override it",
+			func() {
+				fm, err := f.Format(
+					lib.TaskFrontmatter{"defer_date": "1999-01-01"},
+					"slug", date, false, schedule.RecurrenceMonthly,
+				)
+				Expect(err).NotTo(HaveOccurred())
+				Expect(fm).To(HaveKeyWithValue("defer_date", "1999-01-01"))
+			},
+		)
+
+		It("preserves an operator-supplied datetime defer_date verbatim", func() {
 			fm, err := f.Format(
-				lib.TaskFrontmatter{"defer_date": "1999-01-01"},
-				"slug", date, false, schedule.RecurrenceMonthly,
+				lib.TaskFrontmatter{"defer_date": "2026-03-19T16:00:00+01:00"},
+				"slug", date, false, schedule.RecurrenceDaily,
 			)
 			Expect(err).NotTo(HaveOccurred())
-			Expect(fm).To(HaveKeyWithValue("defer_date", "2026-06-01"))
+			Expect(fm).To(HaveKeyWithValue("defer_date", "2026-03-19T16:00:00+01:00"))
 		})
 
 		It("defer_date round-trips through YAML as a date string, not a bool", func() {
@@ -200,6 +212,30 @@ var _ = Describe("FrontmatterFormatter", func() {
 			_, isString := v.(string)
 			Expect(isString).To(BeTrue(), "defer_date must round-trip as a string")
 			Expect(v).To(Equal("2026-06-01"))
+		})
+
+		It("a supplied datetime defer_date round-trips through YAML and parses as RFC3339", func() {
+			const pinned = "2026-03-19T16:00:00+01:00"
+			fm, err := f.Format(
+				lib.TaskFrontmatter{"defer_date": pinned},
+				"slug",
+				date,
+				false,
+				schedule.RecurrenceDaily,
+			)
+			Expect(err).NotTo(HaveOccurred())
+			raw, err := yaml.Marshal(map[string]interface{}(fm))
+			Expect(err).NotTo(HaveOccurred())
+			var back map[string]interface{}
+			Expect(yaml.Unmarshal(raw, &back)).To(Succeed())
+			v, ok := back["defer_date"]
+			Expect(ok).To(BeTrue())
+			s, isString := v.(string)
+			Expect(isString).To(BeTrue(), "defer_date must round-trip as a string")
+			Expect(s).To(Equal(pinned))
+			parsed, err := time.Parse(time.RFC3339, s)
+			Expect(err).NotTo(HaveOccurred())
+			Expect(parsed.Format(time.RFC3339)).To(Equal(pinned))
 		})
 
 		It("weekly fires on a Sunday and defers to the Monday of the same ISO week", func() {
