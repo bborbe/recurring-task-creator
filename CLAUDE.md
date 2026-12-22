@@ -90,13 +90,13 @@ The split between prompt and spec is **business-why vs technical-how**, not big 
 
 Follows Benjamin Borbe's coding guidelines (https://github.com/bborbe/coding-guidelines).
 
-**For the YOLO agent**: read all markdown files in `~/Documents/workspaces/coding-guidelines/` before any code change. Critical ones for this project:
+**For the YOLO agent**: read all markdown files in `~/code/coding/docs/` before any code change. Critical ones for this project:
 
-- **[go-architecture-patterns.md](~/Documents/workspaces/coding-guidelines/go-architecture-patterns.md)** — Interface → Constructor → Struct → Method pattern
-- **[go-testing-guide.md](~/Documents/workspaces/coding-guidelines/go-testing-guide.md)** — Ginkgo v2 / Gomega
-- **[go-makefile-commands.md](~/Documents/workspaces/coding-guidelines/go-makefile-commands.md)** — `make test`, `make precommit`, `make buca`
-- **[go-mocking-guide.md](~/Documents/workspaces/coding-guidelines/go-mocking-guide.md)** — Counterfeiter
-- **[git-commit-workflow.md](~/Documents/workspaces/coding-guidelines/git-commit-workflow.md)** — commits + changelog
+- **[go-architecture-patterns.md](~/code/coding/docs/go-architecture-patterns.md)** — Interface → Constructor → Struct → Method pattern
+- **[go-testing-guide.md](~/code/coding/docs/go-testing-guide.md)** — Ginkgo v2 / Gomega
+- **[go-makefile-commands.md](~/code/coding/docs/go-makefile-commands.md)** — `make test`, `make precommit`, `make buca`
+- **[go-mocking-guide.md](~/code/coding/docs/go-mocking-guide.md)** — Counterfeiter
+- **[git-commit-workflow.md](~/code/coding/docs/git-commit-guide.md)** — commits + changelog
 
 ### Build Commands
 
