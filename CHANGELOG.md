@@ -8,6 +8,10 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 * MINOR version when you add functionality in a backwards-compatible manner, and
 * PATCH version when you make backwards-compatible bug fixes.
 
+## Unreleased
+
+- fix: CLAUDE.md points at the coding guidelines folder
+
 ## v0.15.6
 
 - fix: a Schedule template's own `defer_date` is no longer overwritten — `pkg/publisher` stamps the computed period-start date only when the template supplies none, so a template may pin a datetime (e.g. `2026-03-19T16:00:00+01:00`) and a consuming tick receives it verbatim. Previously `defer_date` was force-set after operator keys, so a template's value was discarded.
