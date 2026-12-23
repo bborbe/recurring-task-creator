@@ -10,7 +10,7 @@ Please choose versions by [Semantic Versioning](http://semver.org/).
 
 ## Unreleased
 
-- fix: CLAUDE.md points at the coding guidelines in `~/code/coding/docs`
+- fix: CLAUDE.md points at the coding guidelines folder
 
 ## v0.15.6
 
